@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234029-EBF8-TensorPartitionFunctionLargeArgumentExponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact decay exponent of $Z_{S_N}(x,s)$ as $x\\to+\\infty$ in the odd branch. Prove the following explicit formula.\n\nFor odd $s\\ge3$ and $e\\ge1$, let $c_e(s)$ count isomorphism classes of finite bipartite trees with $e$ tuple vertices and $(s-1)e+1$ label vertices. Each tuple vertex has $s$ incident edges, with positions numbered from $1$ to $s$. Isomorphisms preserve the two vertex classes and the positions at tuple vertices. For integers $k\\ge0$ set\n$$M_s(k)=1+(s-1)k+\\sum_{e=1}^{k}\\min\\!\\left(c_e(s),\\left\\lfloor\\frac{\\max\\{0,k-\\sum_{j=1}^{e-1} j\\,c_j(s)\\}}{e}\\right\\rfloor\\right).$$\nThe sum is zero when $k=0$. Define\n$$\\delta(N,s)=\\begin{cases}\nN(N-1)/2 & s=1,\\\\\n\\#\\{k\\in\\mathbb Z:0\\le k<N,\\ M_s(k)<N\\} & s>1.\n\\end{cases}$$\nProve that $x^{N^s+\\delta(N,s)}Z_{S_N}(x,s)$ tends to a finite nonzero real limit as $x\\to+\\infty$.",
+          "title": "Exact large-argument exponent of the symmetric-group tensor partition function",
+          "value": "The precise exponent records the first degree at which alternating-group and symmetric-group invariant counts differ. The formula computes that degree for general tensor rank in the parity branch where inversion uses the difference."
+        },
+        "zh": {
+          "statement": "在奇数分支，求 $Z_{S_N}(x,s)$ 在 $x\\to+\\infty$ 时的精确衰减指数。证明下面的显式公式。\n\n对奇数 $s\\ge3$ 和整数 $e\\ge1$，令 $c_e(s)$ 为下述有限二部树的同构类型数。树有 $e$ 个元组顶点和 $(s-1)e+1$ 个标签顶点，每个元组顶点的 $s$ 条关联边按槽位从 $1$ 到 $s$ 编号。同构保持两类顶点及各元组顶点的槽位。对整数 $k\\ge0$，令\n$$M_s(k)=1+(s-1)k+\\sum_{e=1}^{k}\\min\\!\\left(c_e(s),\\left\\lfloor\\frac{\\max\\{0,k-\\sum_{j=1}^{e-1} j\\,c_j(s)\\}}{e}\\right\\rfloor\\right).$$\n当 $k=0$ 时求和为空，取值为零。定义\n$$\\delta(N,s)=\\begin{cases}\nN(N-1)/2 & s=1,\\\\\n\\#\\{k\\in\\mathbb Z:0\\le k<N,\\ M_s(k)<N\\} & s>1.\n\\end{cases}$$\n证明当 $x\\to+\\infty$ 时，$x^{N^s+\\delta(N,s)}Z_{S_N}(x,s)$ 收敛到有限的非零实数。",
+          "title": "对称群张量配分函数的大自变量精确指数",
+          "value": "精确指数编码了交错群与对称群不变量计数首次出现差异的次数。该公式计算反演使用两群差式的奇偶分支中一般张量阶数的这一次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Denjoe O’Connor",
+          "Sanjaye Ramgoolam"
+        ],
+        "locator": "Page thirty-two, Section Nine, third paragraph, with the asymptotic relation in Equation Seven dot Seventeen on page twenty-five.",
+        "path": "README.md",
+        "prior_credit": "O’Connor and Ramgoolam posed the exponent question, derived the inversion relation, and supplied the rank-one formula and examples with small label sets. The tree count in this statement supplies an explicit value for formal verification.",
+        "revision": "cc47e216c15abdd1d7303bc242b3d17356eabfda",
+        "sha256": "df600ef24adc6af5321381bb8acb3c06eae16f510242d0960d4bf596412371ac"
+      },
+      "state": "preparing",
+      "target_digest": "cd7aed5bb4a9c7787a6fde5dd37d0b477df24450428f1ee813ad64a4b788c04d"
+    }
+  }
 }
