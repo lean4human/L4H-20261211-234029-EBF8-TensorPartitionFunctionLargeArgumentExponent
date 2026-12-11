@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Assume $sN^{s-1}$ is odd. This includes every $N\\ge2$ when $s=1$. For $s>1$, it requires both $N$ and $s$ to be odd.",
+      "id": "domain",
+      "lean_fragment": "∀ n s : ℕ, 2 ≤ n → 1 ≤ s → (s * n ^ (s - 1)) % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N\\ge2$ and $s\\ge1$ be integers. Use a single tensor species and write $V_N$ for the natural permutation representation of $S_N$ on $N$ labels. The group acts diagonally on $V_N^{\\otimes s}$. For $G=S_N$ or $G=A_N$, set\n$$Z_G(x,s)=\\frac{1}{|G|}\\sum_{g\\in G}\\frac{1}{\\det(I-xg^{\\otimes s})}.$$",
+      "id": "partition-function",
+      "lean_fragment": "let Tuple := Fin s → Fin n\n    let partitionFunction : ℝ → ℝ := fun x =>\n      (Finset.univ.sum (fun permutation : Equiv.Perm (Fin n) =>\n        ((Matrix.of (fun (row col : Tuple) =>\n          (if row = col then (1 : ℝ) else 0) -\n            x * (if row = (fun slot => permutation (col slot)) then 1 else 0))).det)⁻¹)) /\n        (Nat.factorial n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd $s\\ge3$ and $e\\ge1$, let $c_e(s)$ count isomorphism classes of finite bipartite trees with $e$ tuple vertices and $(s-1)e+1$ label vertices. Each tuple vertex has $s$ incident edges, with positions numbered from $1$ to $s$. Isomorphisms preserve the two vertex classes and the positions at tuple vertices.",
+      "id": "incidence-trees",
+      "lean_fragment": "let treeCount : ℕ → ℕ := fun edges =>\n      let Vertex := Fin ((s - 1) * edges + 1)\n      let Incidence := Fin edges → Fin s → Vertex\n      let Tree := {incidence : Incidence //\n        (∀ edge, Function.Injective (incidence edge)) ∧\n        ∀ u v : Vertex,\n          Relation.ReflTransGen (fun a b : Vertex =>\n            ∃ (edge : Fin edges) (i j : Fin s),\n              incidence edge i = a ∧ incidence edge j = b) u v}\n      Nat.card (Set.range (fun tree : Tree =>\n        {incidence : Incidence | ∃ (vertexRelabel : Equiv.Perm Vertex)\n            (edgeRelabel : Equiv.Perm (Fin edges)),\n          ∀ edge slot,\n            incidence (edgeRelabel edge) slot = vertexRelabel (tree.val edge slot)}))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $k\\ge0$ set\n$$M_s(k)=1+(s-1)k+\\sum_{e=1}^{k}\\min\\!\\left(c_e(s),\\left\\lfloor\\frac{\\max\\{0,k-\\sum_{j=1}^{e-1} j\\,c_j(s)\\}}{e}\\right\\rfloor\\right).$$\nThe sum is zero when $k=0$.",
+      "id": "budget-formula",
+      "lean_fragment": "let maximumVertices : ℕ → ℕ := fun k =>\n      1 + (s - 1) * k + (Finset.range k).sum (fun i =>\n        let cheaperCost := (Finset.range i).sum (fun j => (j + 1) * treeCount (j + 1))\n        min (treeCount (i + 1)) ((k - cheaperCost) / (i + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\\delta(N,s)=\\begin{cases}\nN(N-1)/2 & s=1,\\\\\n\\#\\{k\\in\\mathbb Z:0\\le k<N,\\ M_s(k)<N\\} & s>1.\n\\end{cases}$$",
+      "id": "exponent-correction",
+      "lean_fragment": "let correction :=\n      if s = 1 then n * (n - 1) / 2\n      else ((Finset.range n).filter (fun k => maximumVertices k < n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $x^{N^s+\\delta(N,s)}Z_{S_N}(x,s)$ tends to a finite nonzero real limit as $x\\to+\\infty$.",
+      "id": "leading-limit",
+      "lean_fragment": "∃ leadingCoefficient : ℝ, leadingCoefficient ≠ 0 ∧\n      Filter.Tendsto (fun x : ℝ => x ^ (n ^ s + correction) * partitionFunction x)\n        Filter.atTop (nhds leadingCoefficient)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc47e216c15abdd1d7303bc242b3d17356eabfda",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a finite count using slot-preserving incidence trees in higher odd rank and uses the Vandermonde degree in rank one. It asks for a finite nonzero limit after normalization by the resulting power.",
+      "credit": "Denjoe O’Connor and Sanjaye Ramgoolam posed the exponent question, derived determinant inversion, and gave the rank-one identity and small-label examples. The incidence-tree counting formula is the candidate answer introduced for this registration.",
+      "motivation": "The decay at large positive argument is controlled by the first degree in which the alternating and symmetric groups have different invariant counts. An explicit degree explains the cancellation in the determinant inversion.",
+      "statement": "Determine the exact decay exponent of $Z_{S_N}(x,s)$ as $x\\to+\\infty$ in the odd branch. Prove the following explicit formula.\n\nFor odd $s\\ge3$ and $e\\ge1$, let $c_e(s)$ count isomorphism classes of finite bipartite trees with $e$ tuple vertices and $(s-1)e+1$ label vertices. Each tuple vertex has $s$ incident edges, with positions numbered from $1$ to $s$. Isomorphisms preserve the two vertex classes and the positions at tuple vertices. For integers $k\\ge0$ set\n$$M_s(k)=1+(s-1)k+\\sum_{e=1}^{k}\\min\\!\\left(c_e(s),\\left\\lfloor\\frac{\\max\\{0,k-\\sum_{j=1}^{e-1} j\\,c_j(s)\\}}{e}\\right\\rfloor\\right).$$\nThe sum is zero when $k=0$. Define\n$$\\delta(N,s)=\\begin{cases}\nN(N-1)/2 & s=1,\\\\\n\\#\\{k\\in\\mathbb Z:0\\le k<N,\\ M_s(k)<N\\} & s>1.\n\\end{cases}$$\nProve that $x^{N^s+\\delta(N,s)}Z_{S_N}(x,s)$ tends to a finite nonzero real limit as $x\\to+\\infty$.",
+      "title": "Exact large-argument exponent of the symmetric-group tensor partition function"
+    },
+    "zh": {
+      "contribution": "冻结目标用保留槽位的关联树有限计数描述较高奇数阶的修正量，一阶采用范德蒙德多项式的次数，并要求按所给幂归一化后收敛到有限的非零实数。",
+      "credit": "Denjoe O’Connor 与 Sanjaye Ramgoolam 提出精确指数问题，推导行列式反演，并给出一阶恒等式和标签数较小时的例子。关联树计数公式是本次登记提出的候选答案。",
+      "motivation": "大正自变量下的衰减由交错群与对称群的不变量计数首次出现差异的次数决定。求出该次数就能确定行列式反演发生抵消后的确切衰减指数。",
+      "statement": "在奇数分支，求 $Z_{S_N}(x,s)$ 在 $x\\to+\\infty$ 时的精确衰减指数。证明下面的显式公式。\n\n对奇数 $s\\ge3$ 和整数 $e\\ge1$，令 $c_e(s)$ 为下述有限二部树的同构类型数。树有 $e$ 个元组顶点和 $(s-1)e+1$ 个标签顶点，每个元组顶点的 $s$ 条关联边按槽位从 $1$ 到 $s$ 编号。同构保持两类顶点及各元组顶点的槽位。对整数 $k\\ge0$，令\n$$M_s(k)=1+(s-1)k+\\sum_{e=1}^{k}\\min\\!\\left(c_e(s),\\left\\lfloor\\frac{\\max\\{0,k-\\sum_{j=1}^{e-1} j\\,c_j(s)\\}}{e}\\right\\rfloor\\right).$$\n当 $k=0$ 时求和为空，取值为零。定义\n$$\\delta(N,s)=\\begin{cases}\nN(N-1)/2 & s=1,\\\\\n\\#\\{k\\in\\mathbb Z:0\\le k<N,\\ M_s(k)<N\\} & s>1.\n\\end{cases}$$\n证明当 $x\\to+\\infty$ 时，$x^{N^s+\\delta(N,s)}Z_{S_N}(x,s)$ 收敛到有限的非零实数。",
+      "title": "对称群张量配分函数的大自变量精确指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234029-EBF8-TensorPartitionFunctionLargeArgumentExponent",
+  "review_scope": {
+    "boundary_cases": "Rank one includes even label counts. At greater rank the parity condition selects odd label counts and odd ranks. The zero-budget sum is empty, and the even determinant-sign branch has the dimension exponent directly.",
+    "correspondence": {
+      "conclusion": "For each admissible pair the product of the partition function and the proposed power of the positive argument converges to a nonzero real limit.",
+      "correspondence": "The exponent adds the tensor dimension to a correction given explicitly by the candidate. The rank-one degree and the large-argument normalization agree with Appendix B and Section Seven.",
+      "definitions": "The partition function is the determinant average on the diagonal permutation representation on the tensor basis. The candidate formula defines finite tree-type counts and a budget function.",
+      "hypotheses": "The label count is at least two and tensor rank is positive. The determinant sign of the tensor action varies with parity in precisely the branch selected by the target.",
+      "reviewer": "site-review-FNVmBSpvfi7lQlo5ueidabQtfglkkgqi6JMCYgSrI2k",
+      "scope": "The single-species exponent is the independently requested quantity. Stability ranges, graph interpretations, refined oscillators, and the ranking of poles at unit argument are separately posed directions.",
+      "source_statement": "The third paragraph of Section Nine asks to find precise exponents for the large argument behavior using the relation on page twenty-five. The frozen one-species target addresses the unresolved odd branch."
+    },
+    "dependencies": "The target uses Mathlib for finite types, matrices, permutations, counting, and limits. The literature basis is the authors' determinant average, parity inversion and asymptotic relation, plus the rank-one appendix identity.",
+    "domains": "Label count, rank, tree sizes and budget degrees are natural numbers under the stated bounds. The partition function argument and the limiting coefficient are real.",
+    "nonvacuity": "Valid pairs include two labels at rank one and three labels at rank three. The determinant average is defined on the positive tail, and the target explicitly requires a nonzero limiting coefficient.",
+    "preparer": "site-publication-cc47e216c15abdd1d7303bc242b3d17356eabfda",
+    "reviewer": "site-review-FNVmBSpvfi7lQlo5ueidabQtfglkkgqi6JMCYgSrI2k",
+    "source_sha256": "df600ef24adc6af5321381bb8acb3c06eae16f510242d0960d4bf596412371ac",
+    "target_digest": "cd7aed5bb4a9c7787a6fde5dd37d0b477df24450428f1ee813ad64a4b788c04d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Denjoe O’Connor",
+      "Sanjaye Ramgoolam"
+    ],
+    "locator": "Page thirty-two, Section Nine, third paragraph, with the asymptotic relation in Equation Seven dot Seventeen on page twenty-five.",
+    "path": "README.md",
+    "prior_credit": "O’Connor and Ramgoolam posed the exponent question, derived the inversion relation, and supplied the rank-one formula and examples with small label sets. The tree count in this statement supplies an explicit value for formal verification.",
+    "revision": "cc47e216c15abdd1d7303bc242b3d17356eabfda",
+    "sha256": "df600ef24adc6af5321381bb8acb3c06eae16f510242d0960d4bf596412371ac"
+  },
+  "source_digest": "df600ef24adc6af5321381bb8acb3c06eae16f510242d0960d4bf596412371ac",
+  "sources": {
+    "README.md": {
+      "sha256": "df600ef24adc6af5321381bb8acb3c06eae16f510242d0960d4bf596412371ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n s : ℕ, 2 ≤ n → 1 ≤ s → (s * n ^ (s - 1)) % 2 = 1 →\n    let Tuple := Fin s → Fin n\n    let partitionFunction : ℝ → ℝ := fun x =>\n      (Finset.univ.sum (fun permutation : Equiv.Perm (Fin n) =>\n        ((Matrix.of (fun (row col : Tuple) =>\n          (if row = col then (1 : ℝ) else 0) -\n            x * (if row = (fun slot => permutation (col slot)) then 1 else 0))).det)⁻¹)) /\n        (Nat.factorial n : ℝ)\n    let treeCount : ℕ → ℕ := fun edges =>\n      let Vertex := Fin ((s - 1) * edges + 1)\n      let Incidence := Fin edges → Fin s → Vertex\n      let Tree := {incidence : Incidence //\n        (∀ edge, Function.Injective (incidence edge)) ∧\n        ∀ u v : Vertex,\n          Relation.ReflTransGen (fun a b : Vertex =>\n            ∃ (edge : Fin edges) (i j : Fin s),\n              incidence edge i = a ∧ incidence edge j = b) u v}\n      Nat.card (Set.range (fun tree : Tree =>\n        {incidence : Incidence | ∃ (vertexRelabel : Equiv.Perm Vertex)\n            (edgeRelabel : Equiv.Perm (Fin edges)),\n          ∀ edge slot,\n            incidence (edgeRelabel edge) slot = vertexRelabel (tree.val edge slot)}))\n    let maximumVertices : ℕ → ℕ := fun k =>\n      1 + (s - 1) * k + (Finset.range k).sum (fun i =>\n        let cheaperCost := (Finset.range i).sum (fun j => (j + 1) * treeCount (j + 1))\n        min (treeCount (i + 1)) ((k - cheaperCost) / (i + 1)))\n    let correction :=\n      if s = 1 then n * (n - 1) / 2\n      else ((Finset.range n).filter (fun k => maximumVertices k < n)).card\n    ∃ leadingCoefficient : ℝ, leadingCoefficient ≠ 0 ∧\n      Filter.Tendsto (fun x : ℝ => x ^ (n ^ s + correction) * partitionFunction x)\n        Filter.atTop (nhds leadingCoefficient)\n",
+    "state": "preparing",
+    "target_digest": "cd7aed5bb4a9c7787a6fde5dd37d0b477df24450428f1ee813ad64a4b788c04d"
+  },
+  "target_id": "proposition"
+}

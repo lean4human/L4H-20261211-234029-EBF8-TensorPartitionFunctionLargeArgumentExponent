@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank one has exponent one for every allowed label count. Above rank one the positive power of the label count is odd exactly for odd label counts.",
+      "clause": "domain",
+      "conclusion": "The scope is exactly the cancellation branch in which inversion replaces the symmetric-group function by the alternating-minus-symmetric difference at the reciprocal argument.",
+      "definitions": "The residue condition tests the determinant sign exponent formed as the rank times the label count raised to the rank minus one.",
+      "dependencies": "Equation Seven dot Four gives the tensor determinant sign, and Equations Seven dot Twelve through Seven dot Fourteen give the corresponding parity branch.",
+      "hypotheses": "The arrows require at least two labels, positive rank, and an odd sign exponent before the asymptotic claim applies.",
+      "nonvacuity": "Two labels at rank one and three labels at rank three are concrete admissible instances in the two rank branches.",
+      "quantifiers": "Both variables are universally quantified natural numbers. Under the lower bounds this is exactly the manuscript's range of integers.",
+      "scope_and_credit": "The authors' general inversion supplies the scope for their exponent question. The prose parity labels attached to the later single-species equations are interchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real inverse totalizes possible poles in Lean. On the positive tail above one, every tensor action is a finite-order permutation and every determinant is nonzero.",
+      "clause": "partition-function",
+      "conclusion": "The matrix is the identity minus the real argument times the tensor action, and the averaged quantity is the inverse of its determinant.",
+      "definitions": "Tuples of labels index the tensor product basis. The entry for a row equal to the permuted column represents the simultaneous action on every slot.",
+      "dependencies": "The basis and invariant counts are from Section Two. Equation Seven dot One for one species supplies the determinant average.",
+      "hypotheses": "One tensor species yields one determinant for each permutation. The normalization is the factorial of the label count, which is the size of the symmetric group.",
+      "nonvacuity": "The tuple basis is finite and nonempty for the allowed label counts and ranks. At zero all summands are one and the average is one.",
+      "quantifiers": "For each admissible label count and tensor rank the sum runs over all permutations of the finite label set at each real argument.",
+      "scope_and_credit": "The paper defines the average for both groups. The symmetric-group instance appears in the target, and the alternating-group instance explains exponent cancellation in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single tuple gives a star. The count at zero can be defined but is never used by either sum, which uses indices shifted by one.",
+      "clause": "incidence-trees",
+      "conclusion": "The sets in the range are orbits under relabeling the label vertices and tuple vertices with fixed slots. Orbits coincide precisely for isomorphic incidence data.",
+      "definitions": "Injectivity gives distinct label neighbors at a tuple vertex. The closure expresses connectedness of the labels via shared tuples, and every tuple has a label neighbor.",
+      "dependencies": "This uses the finite indexed incidence data and set cardinality supplied by Mathlib. The orbit count is a definition within the proposition.",
+      "hypotheses": "The specified counts make the number of incidence edges one less than the total number of vertices. Together with connectedness this gives a bipartite tree.",
+      "nonvacuity": "For every positive tuple count there are examples obtained by attaching each tuple to a common label and giving it the remaining fresh label neighbors.",
+      "quantifiers": "The relevant counts are indexed by positive numbers of tuple vertices at odd rank at least three. Each slot incidence is indexed by the tuple vertex and its position.",
+      "scope_and_credit": "The ordered-incidence tree count belongs to the registration's explicit candidate answer. The authors' Section Nine raises the exponent question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero budget has empty outer sum and gives one. At the first outer index the cheaper sum is zero and the divisor is one.",
+      "clause": "budget-formula",
+      "conclusion": "The implementation adds the constant one, the linear rank-dependent budget allowance, and exactly the sum of the capped choices in the manuscript.",
+      "definitions": "Each cheaper type costs its number of tuple vertices. Natural subtraction truncates at zero, and natural division by positive size gives the required floor.",
+      "dependencies": "The formula uses the preceding tree counts and natural arithmetic. The cost-sorted selection describes the candidate for Equation Seven dot Seventeen's correction.",
+      "hypotheses": "The minimum caps the number of size-specific choices by the available tree types. All inner summands and all costs are natural numbers.",
+      "nonvacuity": "Finite sums and tree counts give a natural number at every budget, including budgets smaller than the total cost of previously counted types.",
+      "quantifiers": "The budget runs over natural numbers. The outer sum shifts the range index by one and the inner sum counts every strictly cheaper positive size.",
+      "scope_and_credit": "The finite-budget formula is the registration's proposed value. The source's asymptotic relation specifies which order of vanishing that formula is intended to compute.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two labels and rank one the degree is one. The higher-rank range includes zero and excludes the budget equal to the label count.",
+      "clause": "exponent-correction",
+      "conclusion": "The two branches agree exactly with the proposed correction in the manuscript. In rank one the formula is the Vandermonde degree.",
+      "definitions": "The first branch is half the product of two consecutive integers. The other branch is the cardinality of a filtered natural range.",
+      "dependencies": "Appendix B gives the rank-one formula. The larger-rank branch uses the preceding budget function to specify the candidate correction.",
+      "hypotheses": "At rank greater than one the original parity condition ensures odd rank at least three. The strict inequality in the filter agrees with the displayed set.",
+      "nonvacuity": "At rank one the quotient is exact because one of the consecutive factors is even. The filtered range is finite and the rank conditions have admissible examples.",
+      "quantifiers": "The conditional branch is fixed by the same universal rank parameter. The higher-rank cardinality ranges over all nonnegative budgets below the label count.",
+      "scope_and_credit": "The rank-one identity is credited to O’Connor and Ramgoolam's Appendix B. The larger-rank budget count is the answer proposed in the registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Possible poles at finite arguments do not affect the limit at positive infinity. The same limit obligation is imposed in both rank branches.",
+      "clause": "leading-limit",
+      "conclusion": "The product tends to the neighborhood filter of a real leading coefficient. This characterizes the claimed decay exponent because the limit is finite and nonzero.",
+      "definitions": "The normalizer exponent is the tensor basis dimension plus the computed correction. The at-top filter on real arguments expresses the specified positive tail.",
+      "dependencies": "The equation on page twenty-five connects the exponent to tensor dimension and the first nonzero Taylor difference, using the odd-branch determinant inversion.",
+      "hypotheses": "The leading coefficient is required to be distinct from zero, with no sign restriction. The group average and correction are the ones defined immediately above.",
+      "nonvacuity": "The nonzero coefficient excludes a vanishing normalized limit, and the real limit excludes divergence. The domain includes both rank-one and higher-rank instances.",
+      "quantifiers": "For each admissible pair there is a real leading coefficient. The existential follows the parameter guards, allowing the coefficient to depend on both parameters.",
+      "scope_and_credit": "Section Nine's explicit exponent question is the source. Determining the exact exponent for the prescribed one-species odd branch is the proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d8c81953984500bd21401b741f60e321b0c71c8d0b921a4581bbda88f7521bf",
+  "repository": "lean4human/L4H-20261211-234029-EBF8-TensorPartitionFunctionLargeArgumentExponent",
+  "reviewer_operation": "site-review-FNVmBSpvfi7lQlo5ueidabQtfglkkgqi6JMCYgSrI2k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The matched clauses cover the parameter guards, tensor determinant average, slot-preserving tree-type count, finite budget formula, both correction branches, and the nonzero normalized limit. Section Nine poses the exact exponent question, Equation Seven dot Seventeen supplies its relation to the Taylor difference, and Appendix B handles rank one. The parity of the single-species branch follows the determinant and the preceding general inversion formulas. The explicit tree expression is the candidate answer supplied in the frozen registration.",
+  "source_digest": "df600ef24adc6af5321381bb8acb3c06eae16f510242d0960d4bf596412371ac",
+  "target_id": "proposition"
+}
